@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      body {
+        color: blue;
+        
+        position: relative;
+        left: 100px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Joke</h1>
+    <p id="setup"></p>
+    <p id="punchline"></p>
+    <button onclick="showJoke()" id="btn">Load</button>
+
+    <script>
+      const apiUrl = "https://v2.jokeapi.dev/joke/Any?type=twopart";
+      //document.getElementById('btn').addEventListener('click', );
+
+      async function showJoke() {
+        const res = await fetch(apiUrl);
+        const joke = await res.json();
+
+        const setup = document.getElementById("setup");
+        const punchline = document.getElementById("punchline");
+        setup.innerHTML = `${joke.setup}`;
+        punchline.innerHTML = `${joke.delivery}`;
+      }
+      showJoke();
+    </script>
+  </body>
+</html>
